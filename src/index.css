@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102A43;
+  --color-navy-light: #1B3E60;
+  --color-blue: #1769AA;
+  --color-blue-light: #E8F2FA;
+  --color-orange: #F28C28;
+  --color-orange-hover: #DC7B19;
+  --color-bg: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-text: #172B4D;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-success: #15803D;
+  --color-error: #DC2626;
+  --font-heading: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+    letter-spacing: -0.015em;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #1769AA;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1769AA;
+    outline-offset: 2px;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+.section-pad {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+}
+
+.card-elevated {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(16, 42, 67, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 42, 67, 0.09);
+  border-color: #CBD5E1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth fade-in for page sections and modals */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s ease-out both;
+}
+
+/* Hide scrollbars cleanly where horizontal chips are used on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
